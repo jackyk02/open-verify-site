@@ -7,9 +7,12 @@ A static site: the home page (`index.html`), the blog (`blog/`), `styles.css`,
 python -m http.server 8000 --directory website    # then open http://localhost:8000
 ```
 
-`.github/workflows/pages.yml` deploys it to GitHub Pages. It is manual-only
-while the repository is private (run it from the Actions tab); the file says
-how to deploy on every push once the project is public. Any static host works.
+The live site is https://open-verify.com, served by GitHub Pages from the
+public repo `jackyk02/open-verify-site` (branch `main`, root). Every push to
+that branch redeploys the site in a minute or two. To publish this folder,
+run `scripts/publish-site.sh "What changed"` from the open-verify repo: it
+mirrors `website/` into that repo and pushes. Keep `CNAME` (the domain) and
+`.nojekyll` (so Pages serves files starting with `_`) in this folder.
 
 ## What to edit
 
