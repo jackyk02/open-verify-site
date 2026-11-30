@@ -1,0 +1,43 @@
+[
+  {
+    "title": "NVIDIA Nemotron 3.5 Super",
+    "date": "2026-10-14",
+    "source": "NVIDIA Research",
+    "logo": "logos/nvidia.svg",
+    "logo_alt": "NVIDIA",
+    "url": "https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/",
+    "summary": "NVIDIA's release of its open Nemotron 3.5 models. The technical report uses LLM-as-a-Verifier for test-time scaling: with the model verifying its own attempts, Terminal-Bench 2.1 rises from 62.7% to 71.9%, DeepSWE from 24.6% to 34.5% and BrowseComp from 71.5% to 79.8%.",
+    "blurb": "Improves Terminal-Bench 2.1, DeepSWE and BrowseComp by up to 9.9 points.",
+    "authors": "NVIDIA Nemotron Team"
+  },
+  {
+    "title": "Contrastive Language Models: A System One Model for Fast and Generalizable Decision-Making",
+    "date": "2026-09",
+    "source": "CLM",
+    "logo": "logos/clm.png",
+    "logo_alt": "CLM",
+    "url": "https://contrastive-lm.notion.site/",
+    "summary": "CLMs are a new class of System One model, trained with a contrastive objective that connects states and actions. CLM-8B matches much larger models on computer-use, gaming and tool-calling tasks with up to 9× lower latency, and with lightweight fine-tuning sets a new state of the art as a verifier on Terminal-Bench 2.1 and DeepSWE.",
+    "authors": "Jacky Kwok, Hangoo Kang, Tarun Suresh, Jon Saad-Falcon, Marco Pavone, Christopher Ré, Azalia Mirhoseini",
+    "image": "covers/clm.png"
+  },
+  {
+    "title": "LLM-as-a-Verifier: A General-Purpose Verification Framework",
+    "date": "2026-07",
+    "source": "LLM-as-a-Verifier",
+    "logo": "logos/llm-as-a-verifier.png",
+    "logo_alt": "LLM-as-a-Verifier",
+    "url": "https://llm-as-a-verifier.com/",
+    "summary": "A general-purpose verification framework that turns any LLM into a verifier, for any modality. It reaches state-of-the-art results across agentic benchmarks, including Terminal-Bench, SWE-Bench Verified, MedAgentBench and RoboRewardBench.",
+    "authors": "Jacky Kwok, Shulu Li, Pranav Atreya, Yuejiang Liu, Yixing Jiang, Chelsea Finn, Marco Pavone, Ion Stoica, Azalia Mirhoseini",
+    "image": "covers/llm-as-a-verifier.png"
+  },
+  {
+    "slug": "_template",
+    "title": "Post template",
+    "date": "2026-11-24",
+    "author": "OpenVerify team",
+    "summary": "Copy this file to start a new post. It shows everything a post can contain.",
+    "draft": true
+  }
+]
