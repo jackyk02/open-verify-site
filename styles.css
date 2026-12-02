@@ -347,6 +347,8 @@ h4 { font: 600 1.0625rem/1.35 var(--body); }
 .button.button-soft { background: var(--fog); color: var(--ink); border-color: transparent; box-shadow: none; }
 .button.button-soft:hover { background: color-mix(in srgb, var(--fog) 80%, var(--ink) 8%); }
 .header-actions .button { flex: none; height: 40px; padding: 0 18px; font-size: .95rem; }
+.header-actions .button.icon-btn { width: 40px; padding: 0; justify-content: center; }
+.icon-btn .ic { width: 21px; height: 21px; }
 .button span { transition: transform .15s ease; }
 .button:hover span { transform: translateX(3px); }
 
@@ -743,7 +745,8 @@ table.data .strong { color: var(--ink); font-weight: 700; }
   .tab-pkg { display: none; }
   .tablist::before { display: none; }
   .header-actions .button { height: 34px; padding: 0 12px; font-size: .82rem; }
-  .join-w { display: none; }
+  .header-actions .button.icon-btn { width: 34px; padding: 0; }
+  .icon-btn .ic { width: 18px; height: 18px; }
   .hero-center .cta-row .button { padding: 0 20px; }
   .announce { font-size: .8125rem; white-space: nowrap; }
   .wide-only { display: none; }
