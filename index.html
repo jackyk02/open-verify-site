@@ -468,7 +468,7 @@ print(result.index, result.ranking)</code></pre>
       <li id="start-finetune">
         <div class="start-text">
           <p class="path-kind">Fine-tune</p>
-          <h3>Train a verifier with <span class="hl">CLM</span></h3>
+          <h3>Train Your Own Verifier with <span class="hl bracket">CLM</span></h3>
           <p>Your data is a list of dicts or a <code>.jsonl</code> file: candidates with their outcomes, agent step traces, or plain input and answer pairs. Serve the frozen encoder once, then <code>clm.finetune</code> trains the two heads and hands the best one back.</p>
           <p class="start-more"><a href="https://github.com/Contrastive-LM/CLM#fine-tuning-clm-on-your-own-data">CLM fine-tuning guide <span aria-hidden="true">↗</span></a></p>
         </div>
