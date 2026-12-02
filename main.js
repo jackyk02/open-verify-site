@@ -397,7 +397,7 @@
   // Comparisons in a Probabilistic Pivot Tournament: N (ring pass) + k(N - k) + C(k, 2) (pivot rounds),
   // as in openverify/pivot_tournament.py. Each comparison costs K verifier calls per criterion.
   // Accuracy at K comes from the Repetition panel of SCALING (paper, Figure 4).
-  /* Latest blog posts under the hero: the newest three from blogs/posts.json. */
+  /* Latest blog posts under the hero: the newest three from blog/posts.json. */
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function shortDate(iso) {
     var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(iso || "");
@@ -408,7 +408,7 @@
   function initLatest() {
     var list = document.getElementById("latest-posts");
     if (!list || !window.fetch) return;
-    fetch("blogs/posts.json", { cache: "no-cache" })
+    fetch("blog/posts.json", { cache: "no-cache" })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (posts) {
         var shown = posts.filter(function (p) { return !p.draft && p.title && (p.url || p.slug); })
@@ -420,11 +420,11 @@
           var cut = String(p.title).indexOf(": ");
           var head = cut > 0 ? p.title.slice(0, cut) : p.title;
           var sub = cut > 0 ? p.title.slice(cut + 2) : "";
-          var href = p.url || "blogs/post.html?p=" + encodeURIComponent(p.slug);
+          var href = p.url || "blog/post.html?p=" + encodeURIComponent(p.slug);
           var cover = p.image
-            ? '<span class="latest-cover"><img src="blogs/' + attr(p.image) + '" alt="" loading="lazy"></span>'
+            ? '<span class="latest-cover"><img src="blog/' + attr(p.image) + '" alt="" loading="lazy"></span>'
             : p.logo
-              ? '<span class="latest-cover is-logo"><img src="blogs/' + attr(p.logo) + '" alt="' + attr(p.logo_alt || p.source || "") + '"></span>'
+              ? '<span class="latest-cover is-logo"><img src="blog/' + attr(p.logo) + '" alt="' + attr(p.logo_alt || p.source || "") + '"></span>'
               : "";
           return '<li><a class="latest-card" href="' + attr(href) + '">' + cover +
             '<span class="latest-body">' +
