@@ -204,7 +204,7 @@ h4 { font: 600 1.0625rem/1.35 var(--body); }
 .ic.gh { width: 16px; height: 16px; }
 
 /* ---------- hero ---------- */
-.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(48px, 7vw, 104px) clamp(48px, 6vw, 88px); }
+.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(64px, 9vw, 136px) clamp(56px, 7vw, 104px); }
 .hero::before {               /* a soft glow behind the code card, over a faint grid that fades out */
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
@@ -299,7 +299,7 @@ h4 { font: 600 1.0625rem/1.35 var(--body); }
     linear-gradient(var(--c), var(--c)) bottom right / var(--l) var(--t) no-repeat,
     linear-gradient(var(--c), var(--c)) bottom right / var(--t) var(--l) no-repeat;
 }
-.lede { margin-top: 22px; font-size: clamp(1.075rem, 1rem + .3vw, 1.22rem); line-height: 1.55; color: var(--ink-2); max-width: 34em; }
+.lede { margin-top: clamp(22px, 2.4vw, 32px); font-size: clamp(1.075rem, 1rem + .3vw, 1.22rem); line-height: 1.55; color: var(--ink-2); max-width: 34em; }
 
 .installs { display: grid; grid-template-columns: 5.4rem minmax(0, max-content); align-items: center; gap: 10px 12px; margin-top: 30px; }
 .installs li { display: contents; }                 /* one grid for both rows, so the two boxes share a width */
@@ -316,8 +316,8 @@ h4 { font: 600 1.0625rem/1.35 var(--body); }
 .install .prompt { color: var(--ink-3); user-select: none; }
 .hero-install { height: 50px; }
 /* hero actions: the install command and Getting Started side by side */
-.hero-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-.hero-actions .hero-install { border-radius: 999px; padding: 0 6px 0 20px; gap: 10px; }
+.hero-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: clamp(32px, 3.6vw, 48px); }
+.hero-actions .hero-install { border-radius: 999px; padding: 0 6px 0 24px; gap: 16px; }
 .hero-actions .copy { border-radius: 999px; height: 38px; padding: 0 16px; }
 .hero-actions .button { padding: 0 24px; }
 @media (max-width: 520px) {
@@ -433,7 +433,7 @@ pre.code code { font-size: inherit; }
 .proof .when { color: var(--ink-3); font-family: var(--body); font-size: .6rem; letter-spacing: .02em; white-space: nowrap; vertical-align: 1px; margin-left: 2px; }
 
 /* proof: one ruled line, the three logos, a hairline divider, then the three numbers */
-.proof-strip { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; gap: 18px 0; margin-top: clamp(44px, 5.5vw, 72px); padding-block: 26px; border-block: 1px solid var(--line); text-align: center; }
+.proof-strip { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; gap: 18px 0; margin-top: clamp(64px, 8vw, 120px); padding-block: 32px; border-block: 1px solid var(--line); text-align: center; }
 .proof-row { display: flex; align-items: center; justify-content: center; padding-inline: clamp(16px, 2vw, 26px); }
 .proof-row + .proof-row { border-left: 1px solid var(--line-strong); }
 .proof-row-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
