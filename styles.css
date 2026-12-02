@@ -433,7 +433,7 @@ pre.code code { font-size: inherit; }
 .proof .when { color: var(--ink-3); font-family: var(--body); font-size: .6rem; letter-spacing: .02em; white-space: nowrap; vertical-align: 1px; margin-left: 2px; }
 
 /* proof: one ruled line, the three logos, a hairline divider, then the three numbers */
-.proof-strip { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; gap: 18px 0; margin-top: clamp(64px, 8vw, 120px); padding-block: 32px; border-block: 1px solid var(--line); text-align: center; }
+.proof-strip { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; gap: 18px 0; margin-top: clamp(52px, 6.4vw, 92px); padding-block: 32px; border-block: 1px solid var(--line); text-align: center; }
 .proof-row { display: flex; align-items: center; justify-content: center; padding-inline: clamp(16px, 2vw, 26px); }
 .proof-row + .proof-row { border-left: 1px solid var(--line-strong); }
 .proof-row-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
