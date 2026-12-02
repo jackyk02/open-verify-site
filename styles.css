@@ -742,7 +742,8 @@ table.data .strong { color: var(--ink); font-weight: 700; }
   .install code { flex: 1; }
   .tab-pkg { display: none; }
   .tablist::before { display: none; }
-  .header-actions .button { display: none; }      /* Discord is also in the menu on small screens */
+  .header-actions .button { height: 34px; padding: 0 12px; font-size: .82rem; }
+  .join-w { display: none; }
   .hero-center .cta-row .button { padding: 0 20px; }
   .announce { font-size: .8125rem; white-space: nowrap; }
   .wide-only { display: none; }
@@ -768,3 +769,10 @@ table.data .strong { color: var(--ink); font-weight: 700; }
 
 /* product names in headings, in the brand teal */
 .hl { color: var(--accent-text); }
+
+/* very narrow phones: keep logo, stars and Discord inside the gutter */
+@media (max-width: 380px) {
+  .brand-word { font-size: 1.12rem; }
+  .brand-mark { width: 30px; height: 30px; }
+  .header-row { gap: 10px; }
+}
