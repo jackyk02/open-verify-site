@@ -77,6 +77,16 @@
     document.addEventListener("click", function (e) {
       menus.forEach(function (m) { if (m.open && !m.contains(e.target)) m.open = false; });
     });
+    // the "GitHub stars" number in the proof row opens the stars menu in the header
+    document.querySelectorAll("[data-open-gh]").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        var gh = document.querySelector(".gh-menu");
+        if (!gh || !gh.offsetParent) return;
+        e.preventDefault(); e.stopPropagation();
+        gh.open = true;
+        gh.querySelector("summary").focus({ preventScroll: true });
+      });
+    });
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
       menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector("summary").focus(); } });

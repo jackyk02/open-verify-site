@@ -434,6 +434,7 @@ pre.code code { font-size: inherit; }
 .proof-strip .proof-ic, .proof-strip .proof .when { display: none; }
 .proof > div { position: relative; }
 .stat-link { color: inherit; text-decoration: none; }
+button.stat-link { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
 .stat-link::after { content: ""; position: absolute; inset: -6px -10px; border-radius: 10px; }
 .proof > div:has(.stat-link):hover dd { color: var(--accent-text); }
 .proof > div:has(.stat-link):hover .stat-link { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
