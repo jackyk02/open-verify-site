@@ -315,6 +315,8 @@ h4 { font: 600 1.0625rem/1.35 var(--body); }
 }
 .install .prompt { color: var(--ink-3); user-select: none; }
 .hero-install { height: 50px; }
+.hero-install-row { display: flex; justify-content: center; margin-top: 30px; }
+.hero-install-row + .cta-row { margin-top: 14px; }
 .hero-center .cta-row { justify-content: center; align-items: center; }
 .install code { font-size: 1rem; white-space: nowrap; overflow-x: auto; }
 .copy {
