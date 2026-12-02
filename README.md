@@ -19,7 +19,7 @@ mirrors `website/` into that repo and pushes. Keep `CNAME` (the domain) and
 | To change | Edit |
 |---|---|
 | Copy and section order | `index.html` |
-| Colours, type, spacing | the token block at the top of `styles.css` (light and dark values). The brand colour is Meta blue, `--brand: #0064E0`, with Meta's slate greys for text; the two chart colours are a checked light-to-dark ramp of it |
+| Colours, type, spacing | the token block at the top of `styles.css` (light and dark values). The brand colour is deep teal, `--brand: #11454A`, on warm paper, `--paper: #F3F0E9`, with slate greys for text; the two chart colours are a light-to-dark ramp of the teal. The mark images are recoloured with `scripts/recolor_mark.py` |
 | Install lines and code samples | the hero and the "Get started" section of `index.html` |
 | The company logos under the hero | the `<ul class="logo-grid">` list in `index.html` (one `--logo` file, aspect ratio and height each) and the files in `assets/logos/` |
 | Trending ranks | the `<dl class="proof">` block in `index.html` |
