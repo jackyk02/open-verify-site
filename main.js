@@ -96,7 +96,7 @@
   /* ---------------------------------------------------------------- community links */
   // TENTATIVE addresses. Change them here and every Discord / X link on every page follows.
   var SOCIAL = {
-    discord: "https://discord.gg/5dAQEDJBs",
+    discord: "https://discord.gg/vjCyAQb4rh",
     x: "https://x.com/jackyk02"
   };
   function initSocial() {
