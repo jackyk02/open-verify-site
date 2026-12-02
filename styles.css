@@ -284,8 +284,9 @@ h4 { font: 600 1.0625rem/1.35 var(--body); }
 .hero h1 { font-size: clamp(2.7rem, 1.2rem + 5.6vw, 5.2rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
 .hero h1 em { font-style: normal; color: var(--accent-text); }
 /* corner brackets around "Verifier", like a selection box */
-.hero h1 em { position: relative; display: inline-block; padding: 0 .17em; margin: 0 .04em; }
-.hero h1 em::after {
+.hero h1 em, .bracket { position: relative; display: inline-block; padding: 0 .17em; margin: 0 .04em; }
+.bracket { padding: .04em .22em; }
+.hero h1 em::after, .bracket::after {
   content: ""; position: absolute; inset: .02em 0 -.1em; pointer-events: none;
   --c: var(--accent-text); --l: .24em; --t: max(3px, .045em);
   background:
