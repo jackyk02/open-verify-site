@@ -314,6 +314,8 @@ h4 { font: 600 1.0625rem/1.35 var(--body); }
   font-family: var(--mono); font-size: 1rem;
 }
 .install .prompt { color: var(--ink-3); user-select: none; }
+.hero-install { height: 50px; }
+.hero-center .cta-row { justify-content: center; align-items: center; }
 .install code { font-size: 1rem; white-space: nowrap; overflow-x: auto; }
 .copy {
   font: 600 .8125rem/1 var(--body); letter-spacing: .02em;
@@ -580,7 +582,7 @@ table.data .strong { color: var(--ink); font-weight: 700; }
 .link-kind { font: 600 .74rem/1 var(--body); letter-spacing: .09em; text-transform: uppercase; color: var(--accent-text); }
 .link-title { font: 600 1.02rem/1.3 var(--body); overflow-wrap: anywhere; }
 .link-where { margin-top: auto; font-size: .85rem; color: var(--ink-3); overflow-wrap: anywhere; }
-.news-links { margin-top: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.news-links { margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .news-links .link-kind { display: inline-flex; align-items: center; gap: 8px; }
 .news-ic { flex: none; width: 18px; height: 18px; border-radius: 3px; }
 .news-x { color: var(--ink); }
