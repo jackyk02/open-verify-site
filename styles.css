@@ -742,7 +742,7 @@ table.data .strong { color: var(--ink); font-weight: 700; }
   .install code { flex: 1; }
   .tab-pkg { display: none; }
   .tablist::before { display: none; }
-  .header-actions .button { display: none; }      /* the hero's own Get started sits right below */
+  .header-actions .button { display: none; }      /* Discord is also in the menu on small screens */
   .hero-center .cta-row .button { padding: 0 20px; }
   .announce { font-size: .8125rem; white-space: nowrap; }
   .wide-only { display: none; }
