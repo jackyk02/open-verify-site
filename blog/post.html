@@ -2,84 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OpenVerify Blog</title>
-<meta name="description" content="A post on the OpenVerify blog.">
-<meta name="theme-color" content="#F3F0E9">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../styles.css?v=20261130f">
+<title>OpenVerify blog</title>
+<!-- Posts moved to open-verify.com/blogs/post.html; this keeps old links (with ?p=slug) working. -->
+<script>location.replace("../blogs/post.html" + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=../blogs/"></noscript>
 </head>
 <body>
-
-<a class="news-bar" href="https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/"><span class="announce-tag">New</span><span><span class="wide-only">NVIDIA </span>Nemotron 3.5 adopts LLM-as-a-Verifier</span> <span class="news-arrow" aria-hidden="true">→</span></a>
-
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="brand" href="../" aria-label="OpenVerify home">
-      <img class="brand-mark brand-mark-light" src="../assets/mark-34.png" srcset="../assets/mark-34.png 1x, ../assets/mark-68.png 2x, ../assets/mark-102.png 3x" width="34" height="34" alt=""><img class="brand-mark brand-mark-dark" hidden src="../assets/mark-dark-34.png" srcset="../assets/mark-dark-34.png 1x, ../assets/mark-dark-68.png 2x, ../assets/mark-dark-102.png 3x" width="34" height="34" alt="">
-      <span class="brand-word">Open<span>Verify</span></span>
-    </a>
-
-    <nav class="site-nav" aria-label="Main">
-      <a href="../#latest">Use Cases</a>
-      <details class="hdr-menu nav-menu">
-        <summary>Docs <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary>
-        <div class="hdr-pop">
-          <a class="pop-link" href="https://github.com/llm-as-a-verifier/llm-as-a-verifier#readme"><b>LLM-as-a-Verifier</b><span>Zero-shot verification with any LLM</span></a>
-          <a class="pop-link" href="https://github.com/Contrastive-LM/CLM/tree/main#api-reference"><b>CLM</b><span>Fine-tune a verifier on your own data</span></a>
-        </div>
-      </details>
-      <a href="https://discord.gg/5dAQEDJBs" data-social="discord">Discord</a>
-      <a href="https://x.com/jackyk02" data-social="x" aria-label="X (formerly Twitter)"><svg class="ic nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-    </nav>
-
-    <div class="header-actions">
-      <details class="hdr-menu gh-menu">
-        <summary aria-label="GitHub stars across LLM-as-a-Verifier and CLM"><svg class="ic gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span data-total="stars">6.6k</span></summary>
-        <div class="hdr-pop gh-pop">
-          <p class="gh-pop-head">Stars across both repositories</p>
-          <a class="gh-repo" href="https://github.com/llm-as-a-verifier/llm-as-a-verifier" data-repo="llm-as-a-verifier/llm-as-a-verifier" data-stars="3358" data-forks="287"><svg class="ic gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="gh-repo-name">LLM-as-a-Verifier <span class="repo-tag">Zero-Shot</span></span><span class="repo-stat"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .67.42l1.88 3.82 4.21.61a.75.75 0 0 1 .42 1.28l-3.05 2.97.72 4.19a.75.75 0 0 1-1.09.79L8 12.35l-3.77 1.98a.75.75 0 0 1-1.09-.79l.72-4.19L.82 6.38a.75.75 0 0 1 .42-1.28l4.21-.61L7.33.67A.75.75 0 0 1 8 .25Z"/></svg><span data-field="stars">3.3k</span><span class="sr-only"> stars</span></span></a>
-          <a class="gh-repo" href="https://github.com/Contrastive-LM/CLM" data-repo="Contrastive-LM/CLM" data-stars="3217" data-forks="278"><svg class="ic gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="gh-repo-name">CLM <span class="repo-tag">Fine-Tune</span></span><span class="repo-stat"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .67.42l1.88 3.82 4.21.61a.75.75 0 0 1 .42 1.28l-3.05 2.97.72 4.19a.75.75 0 0 1-1.09.79L8 12.35l-3.77 1.98a.75.75 0 0 1-1.09-.79l.72-4.19L.82 6.38a.75.75 0 0 1 .42-1.28l4.21-.61L7.33.67A.75.75 0 0 1 8 .25Z"/></svg><span data-field="stars">3.2k</span><span class="sr-only"> stars</span></span></a>
-        </div>
-      </details>
-      <a class="button button-dark" href="../#APIs">Get started</a>
-    </div>
-  </div>
-</header>
-
-<main>
-<article class="wrap post-page" id="post">
-  <p class="back"><a href="./"><span aria-hidden="true">←</span> All posts</a></p>
-  <header class="post-head">
-    <p class="post-meta" id="post-meta"></p>
-    <h1 id="post-title">Loading…</h1>
-    <p class="lede" id="post-summary"></p>
-  </header>
-  <div class="prose" id="post-body"></div>
-  <noscript><p class="post-note">Posts are written in Markdown and need JavaScript to display. The source files are in <a href="posts/">posts/</a>.</p></noscript>
-</article>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap footer-row">
-    <p><span class="brand-word small">Open<span>Verify</span></span> is released under the Apache 2.0 License.</p>
-    <nav aria-label="Footer">
-      <a href="./">Blog</a>
-      <a href="https://arxiv.org/abs/2607.05391">Paper</a>
-      <a href="https://discord.gg/5dAQEDJBs" data-social="discord">Discord</a>
-      <a href="https://x.com/jackyk02" data-social="x">X (Twitter)</a>
-      <a href="https://github.com/llm-as-a-verifier/llm-as-a-verifier">LLM-as-a-Verifier</a>
-      <a href="https://github.com/Contrastive-LM/CLM">CLM</a>
-    </nav>
-  </div>
-</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous" defer></script>
-<script src="../main.js?v=20261130f" defer></script>
-<script src="blog.js?v=20261130f" defer></script>
+<p><a href="../blogs/">OpenVerify blog</a></p>
 </body>
 </html>
