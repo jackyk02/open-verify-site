@@ -166,6 +166,7 @@ h4 { font: 600 1.0625rem/1.35 var(--body); }
 .site-nav > a:hover, .nav-menu > summary:hover, .nav-menu[open] > summary { background: var(--fog); }
 .nav-menu { position: relative; }
 .site-nav .nav-ic { width: 17px; height: 17px; }
+.site-nav [data-social="discord"] .nav-ic { width: 22px; height: 22px; }   /* the Discord glyph is wide and short, so it needs more box to match X */
 .nav-menu > summary { list-style: none; }
 .nav-menu > summary::-webkit-details-marker { display: none; }
 .chev { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
@@ -347,8 +348,6 @@ h4 { font: 600 1.0625rem/1.35 var(--body); }
 .button.button-soft { background: var(--fog); color: var(--ink); border-color: transparent; box-shadow: none; }
 .button.button-soft:hover { background: color-mix(in srgb, var(--fog) 80%, var(--ink) 8%); }
 .header-actions .button { flex: none; height: 40px; padding: 0 18px; font-size: .95rem; }
-.button-discord .ic { width: 19px; height: 19px; }
-.button:hover .btn-label { transform: none; }
 .button span { transition: transform .15s ease; }
 .button:hover span { transform: translateX(3px); }
 
@@ -746,8 +745,6 @@ table.data .strong { color: var(--ink); font-weight: 700; }
   .tablist::before { display: none; }
   .header-actions .button { display: none; }      /* the hero's own Get started sits right below */
   .hero-center .cta-row .button { padding: 0 20px; }
-  .hero-center .cta-row .button-discord { width: 50px; padding: 0; justify-content: center; }   /* logo only, so all three fit one row */
-  .button-discord .btn-label { display: none; }
   .announce { font-size: .8125rem; white-space: nowrap; }
   .wide-only { display: none; }
   pre.code { font-size: .78rem; padding: 14px; }
@@ -772,10 +769,3 @@ table.data .strong { color: var(--ink); font-weight: 700; }
 
 /* product names in headings, in the brand teal */
 .hl { color: var(--accent-text); }
-
-/* very narrow phones: keep the three hero buttons on one row */
-@media (max-width: 380px) {
-  .hero-center .cta-row { gap: 8px; }
-  .hero-center .cta-row .button { padding: 0 15px; }
-  .hero-center .cta-row .button-discord { width: 46px; padding: 0; }
-}
