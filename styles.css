@@ -166,7 +166,6 @@ h4 { font: 600 1.0625rem/1.35 var(--body); }
 .site-nav > a:hover, .nav-menu > summary:hover, .nav-menu[open] > summary { background: var(--fog); }
 .nav-menu { position: relative; }
 .site-nav .nav-ic { width: 17px; height: 17px; }
-.site-nav [data-social="discord"] .nav-ic { width: 22px; height: 22px; }   /* the Discord glyph is wide and short, so it needs more box to match X */
 .nav-menu > summary { list-style: none; }
 .nav-menu > summary::-webkit-details-marker { display: none; }
 .chev { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
