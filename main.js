@@ -426,10 +426,10 @@
           .slice(0, 3);
         if (!shown.length) return;
         list.innerHTML = shown.map(function (p) {
-          // "Title: subtitle" shows the subtitle on its own smaller line
+          // "Title: subtitle" shows the subtitle on its own smaller line, unless a blurb takes its place
           var cut = String(p.title).indexOf(": ");
           var head = cut > 0 ? p.title.slice(0, cut) : p.title;
-          var sub = cut > 0 ? p.title.slice(cut + 2) : "";
+          var sub = cut > 0 && !p.blurb ? p.title.slice(cut + 2) : "";
           var href = p.url ? (/^(https?:|\/)/.test(p.url) ? p.url : "blog/" + p.url) : "blog/post.html?p=" + encodeURIComponent(p.slug);
           var cover = p.image
             ? '<span class="latest-cover"><img src="blog/' + attr(p.image) + '" alt="" loading="lazy"></span>'
