@@ -38,8 +38,8 @@
 
   /* ---------------------------------------------------------------- the list */
   function listItem(post) {
-    var external = !!post.url;
-    var href = external ? post.url : "post.html?p=" + encodeURIComponent(post.slug);
+    var external = /^https?:/.test(post.url || "");      // a relative url is a post folder hosted on this site
+    var href = post.url || "post.html?p=" + encodeURIComponent(post.slug);
     var more = external
       ? "Read on " + esc(hostOf(post.url)) + ' <span aria-hidden="true">↗</span>'
       : 'Read the post <span aria-hidden="true">→</span>';

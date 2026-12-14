@@ -1,5 +1,17 @@
 [
   {
+    "title": "Scaling Self-Verification for Open-Ended Tasks",
+    "date": "2026-12-03",
+    "source": "Stanford × Thinking Machines",
+    "url": "/open-ended-rl",
+    "summary": "LLM-as-a-Verifier brings test-time scaling and RL to open-ended tasks with no ground truth, using 3D scenes and watercolor painting as case studies. With Inkling verifying its own outputs, fine-grained scores cut the ties that stall LLM judges and make RL training up to 1.69× more sample-efficient.",
+    "blurb": "Self-verification for 3D scenes and paintings: up to 1.69× more sample-efficient RL.",
+    "authors": "Jacky Kwok, Neal Wu, Surya Narreddi, Cameron Franz, Simon Guo",
+    "image": "covers/self-verification-open-ended.jpg",
+    "logo": "logos/thinking-machines.png",
+    "logo_alt": "Thinking Machines"
+  },
+  {
     "title": "NVIDIA Nemotron 3.5 Super",
     "date": "2026-10-14",
     "source": "NVIDIA Research",
