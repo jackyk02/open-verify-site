@@ -6,7 +6,7 @@
     "source": "Stanford × NVIDIA",
     "url": "/roboverify",
     "summary": "RoboVerify samples several candidate actions per decision and lets the same model verify them against physical evidence. Training-free self-verification lets a cheaper model close 83% of its gap to a frontier agent at 7.4–10.3× lower cost, in simulation and on a real robot.",
-    "blurb": "Scaling test-time verification for DeepSeek beats GPT-6 Astra on RoboDojo at 10× lower cost",
+    "blurb": "Scaling verification for DeepSeek beats GPT-6 Astra on RoboDojo at 10× lower cost",
     "authors": "Jacky Kwok, Yize Liu, Yining Hong, Luis Pabon, Jadelynn Dao, Zhi Cao, Chongkai Gao, Yejin Choi, Azalia Mirhoseini, Leonidas Guibas, Marco Pavone",
     "image": "covers/roboverify.jpg",
     "logo": "logos/roboverify.svg",
