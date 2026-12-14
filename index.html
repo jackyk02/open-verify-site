@@ -396,7 +396,7 @@
   <div class="wrap">
     <header class="section-head">
       <h2>Get started</h2>
-      <p>Two packages, each with its own API. Pick the one that matches what you have today.</p>
+      <p>Three packages, each with its own API. Pick the one that matches what you have today.</p>
     </header>
 
     <div class="start-demo" hidden>
@@ -502,6 +502,24 @@ engine = result.engine()             # the head saved at result.checkpoint
 engine.rank(problem, candidates)     # best first, with a probability each</code></pre>
         </div>
       </li>
+      <li id="start-robotics">
+        <div class="start-text">
+          <p class="path-kind">Robotics</p>
+          <h3>Robotic Verification Harness with <span class="nb hl bracket">RoboVerify</span></h3>
+          <p>When a robot policy fails, an LLM agent takes over. RoboVerify samples five candidate actions each round and lets the same model choose one, checked against geometry computed in code. It needs no training and no separate verifier model. Each suite needs its simulator and a <code>DEEPSEEK_API_KEY</code>.</p>
+          <p class="start-more"><a href="https://github.com/roboverify/roboverify#quickstart">RoboVerify quickstart <span aria-hidden="true">↗</span></a><span aria-hidden="true"> · </span><a href="roboverify/">Blog post</a></p>
+        </div>
+        <div class="start-code">
+<pre class="code" data-lang="bash"><code>pip install git+https://github.com/roboverify/roboverify.git</code></pre>
+<pre class="code" data-lang="bash"><code># K = 5 candidates per round, verified by the same model
+roboverify robocasa run --method roboverify \
+    --case CloseFridge-101000 --output results/roboverify
+
+# baseline: one candidate per round, no verification
+roboverify robocasa run --method single \
+    --case CloseFridge-101000 --output results/single</code></pre>
+        </div>
+      </li>
     </ol>
 
     <ul class="links" aria-label="Paper, blog and source code" hidden>
@@ -509,6 +527,7 @@ engine.rank(problem, candidates)     # best first, with a probability each</code
       <li><a href="https://contrastive-lm.notion.site"><span class="link-kind">Blog</span><span class="link-title">Contrastive Language Models</span><span class="link-where">contrastive-lm.notion.site</span></a></li>
       <li><a href="https://github.com/llm-as-a-verifier/llm-as-a-verifier"><span class="link-kind">GitHub</span><span class="link-title">llm-as-a-verifier / llm-as-a-verifier</span><span class="link-where">pip install llm-verifier</span></a></li>
       <li><a href="https://github.com/Contrastive-LM/CLM"><span class="link-kind">GitHub</span><span class="link-title">Contrastive-LM / CLM</span><span class="link-where">pip install contrastive-lm</span></a></li>
+      <li><a href="https://github.com/roboverify/roboverify"><span class="link-kind">GitHub</span><span class="link-title">roboverify / roboverify</span><span class="link-where">pip install git+https://github.com/roboverify/roboverify.git</span></a></li>
     </ul>
   </div>
 </section>
