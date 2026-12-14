@@ -23,7 +23,7 @@ mirrors `website/` into that repo and pushes. Keep `CNAME` (the domain) and
 | Install lines and code samples | the hero and the "Get started" section of `index.html` |
 | The company logos under the hero | the `<ul class="logo-grid">` list in `index.html` (one `--logo` file, aspect ratio and height each) and the files in `assets/logos/` |
 | Trending ranks | the `<dl class="proof">` block in `index.html` |
-| "Latest Blog Posts" on the home page | nothing: it shows the newest three entries of `blog/posts.json` (the card in `index.html` is only the fallback without JavaScript). An optional `"blurb"` on an entry adds one line under the card's title |
+| "Latest Blog Posts" on the home page | nothing: it shows the newest three entries of `blog/posts.json` (the card in `index.html` is only the fallback without JavaScript). An optional `"blurb"` on an entry adds one line under the card's title (in place of the "Title: subtitle" subtitle), and an optional `"card_title"` replaces the title on this card only |
 | NVIDIA chart numbers | the `NVIDIA` array in `main.js` (the table view is built from the same array) |
 | Scaling chart (granularity, repetition, decomposition) | the `SCALING` array in `main.js`; the numbers are Figure 4 of the paper |
 | Discord and X links | the `SOCIAL` object in `main.js`: one place, every page follows. **Both addresses are tentative.** |
