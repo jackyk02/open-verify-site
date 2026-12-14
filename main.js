@@ -432,10 +432,11 @@
           var head = p.card_title || (cut > 0 ? p.title.slice(0, cut) : p.title);
           var sub = cut > 0 && !p.blurb ? p.title.slice(cut + 2) : "";
           var href = p.url ? (/^(https?:|\/)/.test(p.url) ? p.url : "blog/" + p.url) : "blog/post.html?p=" + encodeURIComponent(p.slug);
-          var cover = p.image
-            ? '<span class="latest-cover"><img src="blog/' + attr(p.image) + '" alt="" loading="lazy"></span>'
-            : p.logo
-              ? '<span class="latest-cover is-logo"><img src="blog/' + attr(p.logo) + '" alt="' + attr(p.logo_alt || p.source || "") + '"></span>'
+          // the logo when there is one (as on the blog page), else the cover image
+          var cover = p.logo
+            ? '<span class="latest-cover is-logo"><img src="blog/' + attr(p.logo) + '" alt="' + attr(p.logo_alt || p.source || "") + '"></span>'
+            : p.image
+              ? '<span class="latest-cover"><img src="blog/' + attr(p.image) + '" alt="" loading="lazy"></span>'
               : "";
           return '<li><a class="latest-card" href="' + attr(href) + '">' + cover +
             '<span class="latest-body">' +
