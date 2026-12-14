@@ -1,0 +1,138 @@
+/* OpenVerify blog frame for the RoboVerify post: same chrome, type and palette as /open-ended-rl.
+   Loaded after style.css; it re-themes RoboVerify's figure styles rather than replacing them. */
+:root{
+  --bg:#F3F0E9; --fg:#1C2B33; --fg1:#263640; --fg2:#3A4A55; --fg3:#5D6C7B; --fg4:#5D6C7B; --fg5:#8A949C;
+  --grape:#11454A; --grape-deep:#0B353A; --grape-soft:#DCE8E5;
+  --rule:#DFD8CB; --panel:#EAE5DA; --code-bg:#ECE7DD; --card:#FBFAF6;
+  --font-serif:'Source Serif 4',Charter,Georgia,serif;
+  --font-display:'Inter Tight',Inter,-apple-system,sans-serif;
+  --font-sans:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --content-pad:1.3rem; --header-h:54px;
+  /* RoboVerify's own variables, mapped onto the OpenVerify palette */
+  --ink:var(--fg); --text:var(--fg1); --mut:var(--fg3); --line:var(--rule); --soft:var(--panel);
+  --red:#11454A; --pink:var(--grape-soft);
+  --col:660px; --mid:840px; --wide:1000px;
+}
+html{scroll-padding-top:calc(var(--header-h) + 1rem)}
+body{background:var(--bg);color:var(--fg1);font-family:var(--font-serif);font-size:18px;line-height:1.65}
+b,strong{color:var(--fg)}
+
+/* ---------- header (as on /open-ended-rl) ---------- */
+.site-header{position:fixed;inset:0 0 auto 0;height:var(--header-h);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:saturate(1.3) blur(10px);backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--rule);z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 1.25rem;transition:transform .3s ease}
+.site-header.hidden{transform:translateY(-100%)}
+.site-header .logo{color:var(--fg);font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.site-header .logo b{color:var(--grape);font-weight:700}
+.logo-mark{width:24px;height:24px}
+.top-nav{display:flex;gap:1.75rem;font-family:var(--font-sans);font-size:15px}
+.top-nav a{text-decoration:none;color:var(--fg1);letter-spacing:-.01em}
+.top-nav a:hover{opacity:.6}
+.menu-btn{display:none;background:none;border:0;color:var(--fg);padding:.4rem;cursor:pointer}
+@media (max-width:768px){.top-nav{display:none}.menu-btn{display:block}
+  body.menu-open .top-nav{display:flex;flex-direction:column;position:fixed;top:var(--header-h);left:0;right:0;background:var(--bg);padding:1rem 1.25rem 1.5rem;gap:1rem;border-bottom:1px solid var(--rule)}}
+
+/* ---------- title block ---------- */
+.wrap{padding-top:calc(var(--header-h) + 3rem)}
+.post-heading{text-align:center;padding:0 var(--content-pad)}
+.ov-kicker{display:flex;justify-content:center;gap:.6em;margin:0;font:600 12px/1.2 var(--font-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--grape)}
+.ov-kicker a{color:inherit;text-decoration:none}.ov-kicker a:hover{text-decoration:underline}
+.ov-kicker span{color:var(--fg5)}
+.post-title{color:var(--grape);font-family:var(--font-display);font-weight:700;font-size:clamp(34px,2.2rem + 1.6vw,54px);line-height:1.06;letter-spacing:-.025em;max-width:860px;margin:1rem auto 0;text-wrap:balance}
+.publish-metadata{display:flex;flex-direction:column;align-items:center;font-family:var(--font-sans);color:var(--fg3);font-size:15px;line-height:17px;margin-top:1.4rem}
+.publish-metadata>span{display:inline-block;padding-top:.6em}
+.publish-metadata .author{font-size:15px;line-height:21px;letter-spacing:.24px;color:var(--fg);text-wrap:balance;max-width:none;padding-top:0}
+.publish-metadata .author a{color:inherit;text-decoration:none}
+.publish-metadata .author a:hover{text-decoration:underline;text-underline-offset:2px}
+.publish-metadata .eq-note{font-size:13px;color:var(--fg5)}
+.post-links{display:flex;justify-content:center;gap:.5rem;margin-top:1.3rem;font-family:var(--font-sans)}
+.post-links a{display:inline-flex;align-items:center;gap:.4rem;padding:.32rem .9rem;border:1px solid var(--rule);border-radius:999px;font-size:13.5px;color:var(--fg1);text-decoration:none;background:var(--card);transition:border-color .15s,color .15s}
+.post-links a:hover{border-color:var(--grape);color:var(--grape)}
+.post-links svg{width:14px;height:14px;fill:currentColor}
+
+/* overview video as the cover */
+.player{max-width:min(100%,980px);margin:2.75rem auto 0;border-radius:6px;box-shadow:none}
+.post-cover-caption{font-family:var(--font-serif);font-size:15px;line-height:1.4;color:var(--fg4);text-align:center;margin:1.1rem auto 0;max-width:620px}
+.post-cover-caption .cap-title{font-style:italic;color:var(--fg2)}
+.post-cover-caption .cap-sep{margin:0 .55em;color:var(--fg5)}
+
+/* ---------- article ---------- */
+main section{margin-top:88px}
+main section:first-child{margin-top:64px}
+main section > *{max-width:var(--col)}
+.kicker{font:600 11.5px/1.2 var(--font-mono);letter-spacing:.09em;color:var(--grape);margin-bottom:14px;gap:10px}
+.kicker::before{display:none}
+.kicker span{color:var(--fg5);font-weight:500}
+h2{font-family:var(--font-display);font-size:1.75rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--fg);margin-bottom:.8em}
+h3{font-family:var(--font-display);font-size:1.3rem;font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--fg);margin-top:2.6rem;margin-bottom:.9rem}
+h3 .n{width:24px;height:24px;font-size:12.5px;background:var(--grape);font-family:var(--font-sans);vertical-align:2px}
+h4{font-family:var(--font-sans);color:var(--fg)}
+p{margin:0 0 1.15em}
+.lead{font-size:19px;color:var(--fg1)}
+.cap,.figcap,.table-caption{font-family:var(--font-sans);font-size:13px;line-height:1.45;color:var(--fg4)}
+.figcap{color:var(--fg2)}
+.takeaway{font-family:var(--font-display);font-weight:600;font-size:19px;color:var(--fg);border-left-color:var(--grape);margin-top:2.6rem}
+.eq{font-family:var(--font-serif);color:var(--fg)}
+
+/* figures, charts, tables, cards: sans like the OpenVerify figures */
+.fig svg text,.chart svg text,#realchart text,#ablation text,#charts text{font-family:var(--font-sans)!important}
+.vs,.principles,.stats,.legend,.chips,.tabs,.vgrid,.wsteps,.tablewrap,.charts,.two .cap{font-family:var(--font-sans)}
+.two{font-family:var(--font-serif)}
+.vcard{background:var(--card);border:1px solid var(--rule);border-radius:10px}
+.vcost{background:var(--bg)}
+.vbar{background:var(--rule)}
+.stat{border-top-color:var(--fg);color:var(--fg2)}
+.stat b{color:var(--grape);font-family:var(--font-display)}
+.pr{border-top-color:var(--fg)}
+.pr p,.wsteps div > span{color:var(--fg3)}
+table.t{border-top-color:var(--fg5);border-bottom-color:var(--fg5);font-size:13.5px}
+table.t th{color:var(--fg4);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+table.t td{border-bottom-color:var(--rule)}
+table.t tr.sep td{border-bottom-color:var(--fg5)}
+.chips button,.tab{box-shadow:inset 0 0 0 1px var(--rule);color:var(--fg3);background:var(--bg)}
+.chips button:hover,.chips button.on,.tab.on{background:var(--fg);color:var(--bg)}
+.chips button:hover .k,.chips button.on .k{color:#86C1C7}
+.colh.rv{border-color:var(--grape);color:var(--grape)}
+.wsteps li{border-bottom-color:var(--rule)}
+
+/* citation, as on /open-ended-rl */
+pre.bib{background:var(--card);border:1px solid var(--rule);border-radius:12px;font-family:var(--font-mono);font-size:12.5px;color:var(--fg1)}
+pre.bib .copy{top:.5rem;right:.5rem;font-family:var(--font-sans);font-size:12px;font-weight:400;background:var(--bg);border:1px solid var(--rule);color:var(--fg2);border-radius:4px;padding:.2rem .55rem}
+.ack{font-family:var(--font-sans);font-size:13px;color:var(--fg3);border-top:1px solid var(--rule);padding-top:1rem;margin-top:3rem}
+
+/* side contents, styled like the OpenVerify left TOC */
+@media (min-width:1500px){
+  .toc{font-family:var(--font-sans);top:calc(var(--header-h) + 2rem)}
+  .toc li{font-size:13px;margin-bottom:.45rem;padding-left:12px}
+  .toc li.sub{padding-left:24px;font-size:13px}
+  .toc a{color:var(--fg5)}
+  .toc a:hover{color:var(--fg1)}
+  .toc li.on > a{color:var(--grape);font-weight:600}
+  .toc li.on::before{left:0;width:4px;height:4px;background:var(--fg)}
+  .toc li.sub.on::before{left:12px}
+}
+
+/* ---------- footer (as on /open-ended-rl) ---------- */
+footer.ov-footer{max-width:none;margin:9rem 0 0;padding:0 0 1.75rem;border-top:0;color:var(--fg4);font-family:var(--font-sans);font-size:14px}
+.footer-inner{max-width:952px;width:calc(100% - 2*var(--content-pad));margin:0 auto;border-top:1px solid var(--rule);padding-top:2rem}
+.footer-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2rem clamp(1rem,2.5vw,2rem)}
+@media (max-width:768px){.footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.footer-column h4{font-weight:400;color:var(--fg5);margin:0 0 .6rem;font-size:13px}
+.footer-column ul{list-style:none;margin:0;padding:0}
+.footer-column li{margin-bottom:.5rem}
+.footer-column a{text-decoration:none;color:var(--fg4)}
+.footer-column a:hover{color:var(--fg1);text-decoration:underline;text-underline-offset:2px}
+.footer-copyright{margin-top:3rem;font-size:13px;color:var(--fg5)}
+
+@media (max-width:640px){body{font-size:17px}.wrap{padding-top:calc(var(--header-h) + 2rem)}}
+
+/* plain headings, as on the other OpenVerify posts (the kickers stay in the DOM: the side contents is built from them) */
+.kicker{display:none}
+
+/* equal-contribution marks: teal asterisks on the two lead authors and on the note */
+.publish-metadata sup.am{color:var(--grape);font-weight:700;font-size:.8em;margin-left:1px;vertical-align:.45em;line-height:0}
+.publish-metadata .eq-note{font-size:13.5px;color:var(--fg2)}
+.publish-metadata .eq-note sup.am{margin:0 2px 0 0}
+.publish-metadata .affil{padding-top:.75em;font-size:14.5px;color:var(--fg2)}
+
+
+.publish-metadata .author a.lead-au{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}

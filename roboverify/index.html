@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoboVerify: A Self-Verification Harness for Agentic Robotics | OpenVerify Blog</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<meta name="theme-color" content="#F3F0E9">
+<meta name="description" content="RoboVerify samples several candidate actions per decision and lets the same model verify them against physical evidence. A cheaper model closes 83% of its gap to a frontier agent at 7.4–10.3× lower cost.">
+<meta property="og:title" content="RoboVerify: A Self-Verification Harness for Agentic Robotics">
+<meta property="og:description" content="Training-free self-verification lets a cheaper model recover robot failures almost as often as a frontier agent, at a fraction of the cost.">
+<meta property="og:image" content="https://open-verify.com/roboverify/static/img/overview_poster.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css?v=20261211b">
+<link rel="stylesheet" href="static/css/openverify.css?v=1">
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <a class="logo" href="../" aria-label="OpenVerify home"><img class="logo-mark" src="../assets/mark-34.png" srcset="../assets/mark-34.png 1x, ../assets/mark-68.png 2x" width="24" height="24" alt=""><span>Open<b>Verify</b></span></a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="../blog/">Blog</a><a href="../#APIs">Get started</a><a href="https://github.com/llm-as-a-verifier/llm-as-a-verifier">GitHub</a><a href="https://discord.gg/vjCyAQb4rh">Discord</a>
+  </nav>
+  <button class="menu-btn" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">
+    <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+
+<div class="wrap">
+<div class="post-heading" id="top">
+  <p class="ov-kicker"><a href="../blog/">OpenVerify Blog</a><span aria-hidden="true">·</span>Research</p>
+  <h1 class="post-title">RoboVerify: A Self-Verification Harness for Agentic Robotics</h1>
+  <div class="publish-metadata">
+    <span class="author"><a class="lead-au" href="https://jackyk02.github.io/">Jacky Kwok</a><sup class="am">*</sup>, <a class="lead-au" href="https://yzliu84.github.io/">Yize Liu</a><sup class="am">*</sup>, <a href="https://evelinehong.github.io/">Yining Hong</a>, <a href="https://luispabon.info/">Luis Pabon</a>, <a href="https://jadee-dao.github.io/">Jadelynn Dao</a>, <a href="https://excitedbutter.github.io/">Zhi Cao</a>, <a href="https://chongkaigao.com/">Chongkai Gao</a>,<br><a href="https://yejinc.github.io/">Yejin Choi</a>, <a href="https://www.azaliamirhoseini.com/">Azalia Mirhoseini</a>, <a href="https://profiles.stanford.edu/leonidas-guibas">Leonidas Guibas</a>, <a href="https://profiles.stanford.edu/marco-pavone?tab=bio">Marco Pavone</a></span><span class="affil">Stanford University in collaboration with NVIDIA</span><span class="eq-note"><sup class="am">*</sup>Equal contribution, order by coin flip</span><span>Dec 14, 2026</span>
+  </div>
+  <div class="post-links">
+    <a href="https://arxiv.org/abs/2611.40769"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5"/></svg>Paper</a><a href="https://github.com/roboverify/roboverify"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.300 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>Code</a>
+  </div>
+</div>
+
+<div class="player" id="video">
+  <video controls autoplay muted playsinline preload="auto" poster="static/img/overview_cover.jpg">
+    <source src="static/video/overview.mp4?v=20261211" type="video/mp4">
+  </video>
+</div>
+<p class="post-cover-caption"><span class="cap-title">RoboVerify overview</span><span class="cap-sep" aria-hidden="true">·</span>A cheaper model that samples and verifies its own actions</p>
+
+
+
+
+
+<main>
+
+<!-- ================= 01 PROBLEM ================= -->
+<section id="problem">
+  <div class="kicker"><span>01</span>Problem</div>
+  <h2>Frontier agents are costly, and cheaper open-source models fail</h2>
+  <div class="vs rv-in">
+    <div class="vcard ds">
+      <div class="vhead"><strong>DeepSeek-V4.1-Flash</strong><img class="vlogo" src="static/img/deepseek.svg" alt=""></div>
+      <div class="vnum">19.8<small>%</small></div>
+      <div class="vlab">success rate</div>
+      <div class="vbar"><i style="width:19.8%"></i></div>
+      <div class="vcost">💰 $0.14–0.25 <span>per episode</span></div>
+    </div>
+    <div class="vcard as">
+      <div class="vhead"><strong>GPT-6 Astra</strong><img class="vlogo" src="static/img/openai.svg" alt=""></div>
+      <div class="vnum">51.4<small>%</small></div>
+      <div class="vlab">success rate</div>
+      <div class="vbar"><i style="width:51.4%"></i></div>
+      <div class="vcost">💰💰💰 $6.45–13.76 <span>per episode</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 METHOD ================= -->
+<section id="method">
+  <div class="kicker"><span>02</span>Method</div>
+  <h2>RoboVerify: sample multiple actions, then let the model verify itself</h2>
+
+  <h3><span class="n">1</span>One sample vs. five samples and self-verification</h3>
+  <p>A single-sample agent executes whatever it draws. RoboVerify draws <b>K = 5 candidates</b> in parallel from the same model and the same state, and the <b>same model verifies them</b> in a fresh context and chooses one, which is executed unchanged.</p>
+  <div class="fig rv-in">
+    <svg viewBox="0 0 1000 420" role="img" aria-label="Single sample executes its one action; RoboVerify samples five candidates, verifies them with the same model, and executes the chosen one">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9a9a9a"/></marker>
+        <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#11454A"/></marker></defs>
+      <!-- moving dots are drawn first so the boxes hide them; they show only on the connectors -->
+      <circle r="6" fill="#7a7a7a"><animateMotion dur="3.2s" repeatCount="indefinite" path="M257,70 L494,70 L686,70 L832,70"/></circle>
+      <circle r="6" fill="var(--c1)"><animateMotion dur="3.6s" repeatCount="indefinite" path="M257,290 L494,290 C520,290 520,200 548,200 L672,200 C700,200 700,290 716,290"/></circle>
+      <circle r="6" fill="var(--c3)"><animateMotion dur="3.6s" begin="0.25s" repeatCount="indefinite" path="M257,290 L494,290 L716,290"/></circle>
+      <circle r="6" fill="var(--c5)"><animateMotion dur="3.6s" begin="0.5s" repeatCount="indefinite" path="M257,290 L494,290 C520,290 520,380 548,380 L672,380 C700,380 700,290 716,290"/></circle>
+      <circle r="7" fill="#11454A"><animateMotion dur="3.6s" begin="1.2s" repeatCount="indefinite" path="M257,290 L494,290 C520,290 520,335 548,335 L672,335 C700,335 700,290 716,290 L874,290"/></circle>
+      <text x="20" y="62" font-size="19" font-weight="700" fill="#7a7a7a">Single sample</text>
+      <text x="20" y="84" font-size="14" fill="#6b6b6b">the usual agent</text>
+      <circle cx="225" cy="70" r="30" fill="#1a1a1a"/><text x="225" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">state</text>
+      <path class="flow" d="M257,70 L318,70" stroke="#9a9a9a" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+      <rect x="322" y="44" width="170" height="52" rx="10" fill="#1a1a1a"/><text x="407" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">DeepSeek</text><text x="407" y="86" text-anchor="middle" font-size="12" fill="#cfcfcf">tools → 1 action</text>
+      <path class="flow" d="M494,70 L560,70" stroke="#9a9a9a" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+      <rect x="564" y="50" width="120" height="40" rx="8" fill="#fff" stroke="#bdbdbd" stroke-width="1.6"/><text x="624" y="75" text-anchor="middle" font-size="14">action</text>
+      <path class="flow" d="M686,70 L830,70" stroke="#9a9a9a" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+      <text x="758" y="58" text-anchor="middle" font-size="12.5" fill="#9a9a9a">executed directly</text>
+      <rect x="834" y="44" width="140" height="52" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><text x="904" y="75" text-anchor="middle" font-size="16" font-weight="700">execute</text>
+      <text x="624" y="122" text-anchor="middle" font-size="13.5" fill="#11454A">no check: one bad draw can derail the whole task</text>
+      <line x1="20" x2="980" y1="160" y2="160" stroke="#ececec" stroke-width="1.5"/>
+      <text x="20" y="282" font-size="19" font-weight="700" fill="#11454A">RoboVerify</text>
+      <text x="20" y="304" font-size="14" fill="#6b6b6b">same model, K = 5</text>
+      <circle cx="225" cy="290" r="30" fill="#1a1a1a"/><text x="225" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">state</text>
+      <path class="flow" d="M257,290 L318,290" stroke="#9a9a9a" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+      <rect x="322" y="264" width="170" height="52" rx="10" fill="#1a1a1a"/><text x="407" y="288" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">DeepSeek × 5</text><text x="407" y="306" text-anchor="middle" font-size="12" fill="#cfcfcf">in parallel, with tools</text>
+      <g fill="none" stroke="#c9c9c9" stroke-width="1.8">
+        <path d="M494,290 C520,290 520,200 548,200"/><path d="M494,290 C520,290 520,245 548,245"/><path d="M494,290 L548,290"/><path d="M494,290 C520,290 520,335 548,335"/><path d="M494,290 C520,290 520,380 548,380"/>
+      </g>
+      <g font-size="13">
+        <rect x="550" y="184" width="120" height="32" rx="7" fill="#fff" stroke="#dcdcdc"/><rect x="550" y="184" width="6" height="32" rx="2" fill="var(--c1)"/><text x="566" y="205">candidate 1</text>
+        <rect x="550" y="229" width="120" height="32" rx="7" fill="#fff" stroke="#dcdcdc"/><rect x="550" y="229" width="6" height="32" rx="2" fill="var(--c2)"/><text x="566" y="250">candidate 2</text>
+        <rect x="550" y="274" width="120" height="32" rx="7" fill="#fff" stroke="#dcdcdc"/><rect x="550" y="274" width="6" height="32" rx="2" fill="var(--c3)"/><text x="566" y="295">candidate 3</text>
+        <rect x="550" y="319" width="120" height="32" rx="7" fill="#fff" stroke="#11454A" stroke-width="2"/><rect x="550" y="319" width="6" height="32" rx="2" fill="var(--c4)"/><text x="566" y="340" font-weight="700">candidate 4</text>
+        <rect x="550" y="364" width="120" height="32" rx="7" fill="#fff" stroke="#dcdcdc"/><rect x="550" y="364" width="6" height="32" rx="2" fill="var(--c5)"/><text x="566" y="385">candidate 5</text>
+      </g>
+      <g fill="none" stroke="#c9c9c9" stroke-width="1.8">
+        <path d="M672,200 C700,200 700,290 716,290"/><path d="M672,245 C700,245 700,290 716,290"/><path d="M672,290 L716,290"/><path d="M672,335 C700,335 700,290 716,290"/><path d="M672,380 C700,380 700,290 716,290"/>
+      </g>
+      <rect x="718" y="252" width="122" height="76" rx="12" fill="#fff" stroke="#11454A" stroke-width="2.5"/>
+      <text x="779" y="284" text-anchor="middle" font-size="15" font-weight="700" fill="#11454A">self-verify</text><text x="779" y="304" text-anchor="middle" font-size="12" fill="#6b6b6b">same model</text><text x="779" y="319" text-anchor="middle" font-size="12" fill="#6b6b6b">picks c4</text>
+      <path class="flow" d="M842,290 L872,290" stroke="#11454A" stroke-width="2.4" fill="none" marker-end="url(#arrr)"/>
+      <rect x="876" y="264" width="98" height="52" rx="10" fill="#11454A"/><text x="925" y="295" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">execute</text>
+      <rect class="pulse" x="546" y="315" width="128" height="40" rx="9" fill="none" stroke="#11454A" stroke-width="2"/>
+    </svg>
+  </div>
+  <p class="cap">The candidates are branches of one conversation, so their shared prefix is served from the prompt cache (98–99% of input tokens). Verification accounts for 15–16% of the cost.</p>
+
+  <h3><span class="n">2</span>How the model verifies itself</h3>
+  <p>A model that judges its own outputs by their explanations tends to be persuaded by them. RoboVerify grounds verification in evidence that the candidates cannot talk their way around: code-computed geometry and measurements pooled across all samples.</p>
+  <div class="fig rv-in hl-fig" id="fig-round">
+    <div class="chips">
+      <button data-g="branch"><span class="k">1</span>Branch</button><button data-g="measure"><span class="k">2</span>Measure</button><button data-g="ground"><span class="k">3</span>Ground</button><button data-g="judge"><span class="k">4</span>Judge</button><button data-g="commit"><span class="k">5</span>Commit</button><span class="hint">hover or tap a stage</span>
+    </div>
+    <svg viewBox="0 0 1100 500" role="img" aria-label="One round of RoboVerify">
+      <g data-grp="branch"><circle cx="56" cy="285" r="38" fill="#1a1a1a"/>
+        <text x="56" y="281" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">state</text>
+        <text x="56" y="300" text-anchor="middle" font-size="13" fill="#cfcfcf">round r</text></g>
+      <g data-grp="branch measure">
+        <path class="flow" d="M94,285 C125,285 120,125 150,125" stroke="#bdbdbd" stroke-width="2" fill="none"/>
+        <path class="flow" d="M94,285 C125,285 120,205 150,205" stroke="#bdbdbd" stroke-width="2" fill="none"/>
+        <path class="flow" d="M94,285 L150,285" stroke="#bdbdbd" stroke-width="2" fill="none"/>
+        <path class="flow" d="M94,285 C125,285 120,445 150,445" stroke="#bdbdbd" stroke-width="2" fill="none"/>
+        <rect x="150" y="102" width="160" height="46" rx="8" fill="#fff" stroke="#dcdcdc" stroke-width="1.5"/><rect x="150" y="102" width="8" height="46" rx="3" fill="var(--c1)"/>
+        <text x="170" y="122" font-size="14.5" font-weight="700">candidate 1</text><text x="170" y="140" font-size="12.5" fill="#6b6b6b">approach, jaw open</text>
+        <rect x="150" y="182" width="160" height="46" rx="8" fill="#fff" stroke="#dcdcdc" stroke-width="1.5"/><rect x="150" y="182" width="8" height="46" rx="3" fill="var(--c2)"/>
+        <text x="170" y="202" font-size="14.5" font-weight="700">candidate 2</text><text x="170" y="220" font-size="12.5" fill="#6b6b6b">approach, jaw open</text>
+        <rect x="150" y="262" width="160" height="46" rx="8" fill="#fff" stroke="#dcdcdc" stroke-width="1.5"/><rect x="150" y="262" width="8" height="46" rx="3" fill="var(--c3)"/>
+        <text x="170" y="282" font-size="14.5" font-weight="700">candidate 3</text><text x="170" y="300" font-size="12.5" fill="#6b6b6b">claims: descend</text>
+        <rect x="150" y="422" width="160" height="46" rx="8" fill="#fff" stroke="#dcdcdc" stroke-width="1.5"/><rect x="150" y="422" width="8" height="46" rx="3" fill="var(--c5)"/>
+        <text x="170" y="442" font-size="14.5" font-weight="700">candidate 5</text><text x="170" y="460" font-size="12.5" fill="#6b6b6b">claims: at the block</text>
+      </g>
+      <g data-grp="branch measure commit">
+        <path class="flow" d="M94,285 C125,285 120,365 150,365" stroke="#bdbdbd" stroke-width="2" fill="none"/>
+        <rect x="150" y="342" width="160" height="46" rx="8" fill="#fff" stroke="#dcdcdc" stroke-width="1.5"/><rect x="150" y="342" width="8" height="46" rx="3" fill="var(--c4)"/>
+        <text x="170" y="362" font-size="14.5" font-weight="700">candidate 4</text><text x="170" y="380" font-size="12.5" fill="#6b6b6b">descend and close</text>
+      </g>
+      <rect data-grp="commit" class="pulse" x="146" y="338" width="168" height="54" rx="10" fill="none" stroke="#11454A" stroke-width="3"/>
+      <!-- measure -->
+      <g data-grp="measure">
+        <rect x="340" y="40" width="190" height="430" rx="12" fill="#f4f5f7"/>
+        <text x="435" y="66" text-anchor="middle" font-size="16" font-weight="700">pooled 3D points</text>
+        <text x="435" y="85" text-anchor="middle" font-size="12.5" fill="#6b6b6b">measured by all candidates</text>
+        <circle cx="436" cy="302" r="46" fill="none" stroke="#9a9a9a" stroke-dasharray="4 4"/>
+        <circle cx="420" cy="300" r="6" fill="var(--c1)"/><circle cx="436" cy="292" r="6" fill="var(--c1)"/><circle cx="428" cy="315" r="6" fill="var(--c1)"/>
+        <circle cx="446" cy="306" r="6" fill="var(--c2)"/><circle cx="414" cy="286" r="6" fill="var(--c2)"/><circle cx="452" cy="290" r="6" fill="var(--c2)"/>
+        <circle cx="432" cy="276" r="6" fill="var(--c3)"/><circle cx="458" cy="312" r="6" fill="var(--c3)"/>
+        <circle cx="424" cy="328" r="6" fill="var(--c4)"/><circle cx="442" cy="322" r="6" fill="var(--c4)"/><circle cx="410" cy="310" r="6" fill="var(--c4)"/>
+        <g class="blink"><circle cx="478" cy="176" r="6" fill="var(--c5)"/><circle cx="492" cy="164" r="6" fill="var(--c5)"/>
+          <text x="484" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#11454A">c5 disagrees</text></g>
+        <text x="436" y="372" text-anchor="middle" font-size="13" fill="#6b6b6b">target block</text>
+      </g>
+      <!-- ground -->
+      <g data-grp="ground judge" font-variant-numeric="tabular-nums">
+        <rect x="560" y="40" width="300" height="430" rx="12" fill="#f4f5f7"/>
+        <text x="710" y="66" text-anchor="middle" font-size="16" font-weight="700">geometric check table</text>
+        <text x="710" y="85" text-anchor="middle" font-size="12.5" fill="#6b6b6b">computed by code, numbers only (cm)</text>
+        <g font-size="13" fill="#6b6b6b" text-anchor="middle"><text x="650" y="108">move</text><text x="710" y="108">height</text><text x="770" y="108">jaw</text><text x="826" y="108">d</text></g>
+        <g font-size="15" text-anchor="middle">
+          <text x="590" y="130" fill="var(--c1)" font-weight="700">c1</text><text x="650" y="130">5.1</text><text x="710" y="130">−3.8</text><text x="770" y="130">open</text><text x="826" y="130">2.4</text>
+          <text x="590" y="210" fill="var(--c2)" font-weight="700">c2</text><text x="650" y="210">6.2</text><text x="710" y="210">−4.1</text><text x="770" y="210">open</text><text x="826" y="210">2.7</text>
+          <text x="590" y="290" fill="var(--c3)" font-weight="700">c3</text><text x="650" y="290">5.0</text><text x="710" y="290">+2.3</text><text x="770" y="290">open</text><text x="826" y="290">3.5</text>
+          <text x="590" y="370" fill="var(--c4)" font-weight="700">c4</text><text x="650" y="370">5.3</text><text x="710" y="370">−3.7</text><text x="770" y="370">close</text><text x="826" y="370">2.4</text>
+          <text x="590" y="450" fill="var(--c5)" font-weight="700">c5</text><text x="650" y="450">4.9</text><text x="710" y="450">+4.8</text><text x="770" y="450">open</text><text x="826" y="450">7.2</text>
+        </g>
+      </g>
+      <g data-grp="judge" fill="none" stroke="#11454A" stroke-width="2">
+        <rect x="686" y="270" width="48" height="28" rx="6"/><rect x="686" y="430" width="48" height="28" rx="6"/><rect x="804" y="430" width="44" height="28" rx="6"/>
+      </g>
+      <g data-grp="judge commit" font-size="15" font-weight="700" text-anchor="middle">
+        <circle cx="876" cy="125" r="10" fill="#d6d6d6"/><text x="876" y="130" fill="#fff">–</text>
+        <circle cx="876" cy="205" r="10" fill="#d6d6d6"/><text x="876" y="210" fill="#fff">–</text>
+        <circle cx="876" cy="285" r="10" fill="#11454A"/><text x="876" y="290" fill="#fff" font-size="12">✗</text>
+        <circle cx="876" cy="365" r="10" fill="#2e9d5b"/><text x="876" y="370" fill="#fff" font-size="12">✓</text>
+        <circle cx="876" cy="445" r="10" fill="#11454A"/><text x="876" y="450" fill="#fff" font-size="12">✗</text>
+      </g>
+      <!-- judge -->
+      <g data-grp="judge">
+        <rect x="900" y="40" width="194" height="430" rx="12" fill="#fff" stroke="#11454A" stroke-width="2"/>
+        <text x="997" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#11454A">verifier</text>
+        <text x="997" y="85" text-anchor="middle" font-size="12.5" fill="#6b6b6b">same model · fresh context</text>
+        <g font-size="13">
+          <text x="916" y="122" font-size="15" font-weight="700">Anchor</text><text x="916" y="141" fill="#6b6b6b">state subgoal and stage</text>
+          <text x="916" y="182" font-size="15" font-weight="700">Check</text><text x="916" y="201" fill="#6b6b6b">rate every candidate</text>
+          <text x="916" y="242" font-size="15" font-weight="700">Verify</text><text x="916" y="261" fill="#6b6b6b">claims vs. numbers</text>
+          <text x="916" y="302" font-size="15" font-weight="700">Prefer</text><text x="916" y="321" fill="#6b6b6b">progress over hesitation</text>
+        </g>
+      </g>
+      <g data-grp="commit"><rect x="912" y="352" width="170" height="104" rx="10" fill="#11454A"/>
+        <text x="997" y="380" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">execute c4</text>
+        <text x="997" y="400" text-anchor="middle" font-size="13" fill="#fff">unchanged</text>
+        <text x="997" y="430" text-anchor="middle" font-size="13" fill="#fff">note z<tspan dy="3" font-size="10">r</tspan><tspan dy="-3"> → next round</tspan></text></g>
+    </svg>
+    <p class="figcap" data-default="&lt;b&gt;One round of RoboVerify.&lt;/b&gt; Five candidates are sampled from the same state and checked against code-computed geometry; the same model chooses one to execute. Hover or tap a stage for details. Values are illustrative."></p>
+    <script type="application/json">{
+      "branch": "<b>Branch.</b> K = 5 candidates are sampled in parallel from the same model and the same conversation state. Each is an independent tool-using generation, parsed into an executable action before verification.",
+      "measure": "<b>Measure.</b> Code pools the 3D points that all candidates measured. A candidate that misperceives an object disagrees with its siblings' measurements, which a single sample cannot reveal.",
+      "ground": "<b>Ground.</b> For every candidate and arm, code computes a geometric check table: the displacement (move), its vertical component (height), the gripper command (jaw), and the distance to the nearest pooled points (d). It reports quantities only and never decides pass or fail.",
+      "judge": "<b>Judge.</b> The verifier, the same model in a fresh context, states the interrupted subgoal and stage, rates every candidate, penalises any candidate whose numbers contradict its claims, and prefers progress over hesitation. It sees what each candidate proposed and measured, but not its reasoning.",
+      "commit": "<b>Commit.</b> The verifier may only choose, never rewrite: the chosen action is executed unchanged. Its branch and the subgoal note pass to the next round; the other branches are discarded."
+    }</script>
+  </div>
+  <div class="principles wide">
+    <div class="pr"><span class="n">1</span><div><h4>Cross-sample perception</h4><p>Code pools the 3D points that all candidates measured, so a candidate that misperceives an object disagrees with its siblings.</p></div></div>
+    <div class="pr"><span class="n">2</span><div><h4>Evidence over explanation</h4><p>The verifier judges each candidate against numbers computed by code, not against its explanation.</p></div></div>
+    <div class="pr"><span class="n">3</span><div><h4>Role separation</h4><p>It sees what each candidate proposed and measured, but not its reasoning. It may only choose, never rewrite.</p></div></div>
+    <div class="pr"><span class="n">4</span><div><h4>Intent anchoring</h4><p>Before judging, it states the interrupted subgoal and stage; the note carries to the next round.</p></div></div>
+    <div class="pr"><span class="n">5</span><div><h4>Progress over hesitation</h4><p>It prefers the candidate that continues a plan in progress over ones that only hover or re-observe.</p></div></div>
+  </div>
+
+  <h3><span class="n">3</span>Why verification raises reliability</h3>
+  <div class="two wide">
+    <div>
+      <p>If a single sample is reliable with probability <i>p</i>, at least one of <i>K</i> candidates is reliable with probability 1 − (1 − <i>p</i>)<sup><i>K</i></sup>. A verifier that picks a reliable candidate with probability <i>σ</i> whenever one exists gives</p>
+      <div class="eq">q<sub>K</sub> = σ · [1 − (1 − p)<sup>K</sup>]</div>
+      <p>Sampling raises the coverage; verification decides how much of it is realised. A random pick only gives back <i>q</i> = <i>p</i>, so the gain comes from choosing among the candidates, not from drawing more of them.</p>
+    </div>
+    <div class="rv-in">
+      <div id="ablation"></div>
+      <p class="cap">End-to-end success on the 120 episodes of the six original RoboDojo tasks. A random pick falls back to the single-sample level; without the geometric check table, success drops to 32.5%.</p>
+    </div>
+  </div>
+  <div class="stats s3 rv-in">
+    <div class="stat"><b class="long">0.943 → 0.983</b>per-round reliability, single sample vs. RoboVerify</div>
+    <div class="stat"><b class="long">5.7% → 1.7%</b>failure probability per round</div>
+    <div class="stat"><b class="long">31% → 71%</b>success over a 20-round recovery</div>
+  </div>
+  <p class="takeaway">Sampling makes the right action available, grounded verification finds it, and the gain per round compounds over the recovery.</p>
+</section>
+
+<!-- ================= 03 EVALUATION ================= -->
+<section id="evaluation">
+  <div class="kicker"><span>03</span>Evaluation</div>
+  <h2>Most of the gap closed, at a fraction of the cost</h2>
+  <p class="lead">We evaluate failure-time takeover on TakeOver-520, a benchmark of 520 real failures of a pretrained π<sub>0.5</sub> policy in three simulation suites.</p>
+
+  <h3>What a takeover looks like</h3>
+  <p>We run π<sub>0.5</sub> on the native tasks of each suite, using its released checkpoint. Failures are proposed automatically from the recorded object and gripper states and confirmed by human review. Each one is replayed exactly, and the agent takes over from there. It must complete the interrupted subgoal without being told what it is.</p>
+  <div class="walk wide rv-in" id="walk">
+    <div class="wvid"><div class="tile"><video id="walkv" muted playsinline preload="metadata" poster="static/poster/walk_tower.jpg" src="static/video/walk_tower.mp4"></video></div></div>
+    <ol class="wsteps">
+      <li data-t0="0" data-t1="7.6"><span class="k">1</span><div><b>π<sub>0.5</sub> runs the task</b><span>“Build a tower using the wooden blocks and wooden boards.” The released policy builds the tower layer by layer.</span></div></li>
+      <li data-t0="7.6" data-t1="9.7"><span class="k">2</span><div><b>The failure is found</b><span>The block is dropped beside the tower. Detected from recorded object and gripper states, confirmed by review; the episode is replayed exactly to this state.</span></div></li>
+      <li data-t0="9.7" data-t1="13.0"><span class="k">3</span><div><b>The agent takes over</b><span>RoboVerify recovers round by round, seeing only cameras and proprioception and never told the subgoal.</span></div></li>
+      <li data-t0="13.0" data-t1="99"><span class="k">4</span><div><b>Success is checked</b><span>RoboDojo's support check for that layer: the block rests on the tower and is released.</span></div></li>
+    </ol>
+  </div>
+
+  <div class="tablewrap mid rv-in" style="margin-top:56px">
+    <table class="t">
+      <thead><tr><th class="l">Suite</th><th>Tasks</th><th>Episodes</th><th class="l">Robot · simulator</th><th class="l">Examples</th></tr></thead>
+      <tbody>
+        <tr><td class="l"><b>RoboDojo</b></td><td>11</td><td>220</td><td class="l">two ARX X5 arms · Isaac Sim</td><td class="l">build a tower, pack a box, hang mugs</td></tr>
+        <tr><td class="l"><b>RoboCasa</b></td><td>18</td><td>180</td><td class="l">mobile Franka · MuJoCo</td><td class="l">doors, drawers, appliances, pick-and-place</td></tr>
+        <tr class="sep"><td class="l"><b>PolaRiS</b></td><td>6</td><td>120</td><td class="l">Franka · Gaussian-splat scenes</td><td class="l">stack blocks, bus food, scrub a pan</td></tr>
+        <tr class="tot"><td class="l">TakeOver-520</td><td>35</td><td class="red">520</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Main results</h3>
+  <p>Three agents share the harness, controller, and budget: <b>Single</b> (DeepSeek-V4.1-Flash, one candidate per round), <b class="red">RoboVerify</b> (the same model with K&nbsp;=&nbsp;5 and grounded self-verification), and <b>Astra</b> (GPT-6 Astra, the frontier agent).</p>
+  <div class="wide" style="margin-top:36px">
+    <div class="legend center">
+      <span><i style="background:var(--ds);border-radius:50%"></i>DeepSeek-V4.1-Flash, 1 sample</span>
+      <span><i style="background:var(--red);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)"></i><b class="red">RoboVerify (DeepSeek ×5)</b></span>
+      <span><i style="background:var(--as);transform:rotate(45deg) scale(.8)"></i>GPT-6 Astra</span>
+    </div>
+    <div class="charts" id="charts"></div>
+  </div>
+  <p class="cap">Recovery success versus cost per episode (log scale). Teal arrow: gain of RoboVerify over a single sample. Grey double arrow: how much cheaper RoboVerify is than Astra.</p>
+  <div class="tablewrap mid rv-in" style="margin-top:48px">
+  <table class="t">
+    <thead><tr><th class="l">Suite</th><th class="l">Method</th><th>Recovery success (%)</th><th>Gap closed</th><th>USD / episode</th><th>USD / success</th></tr></thead>
+    <tbody>
+      <tr><td class="l">RoboDojo</td><td class="l">Single</td><td>25.0</td><td>0%</td><td>0.19</td><td>0.75</td></tr>
+      <tr class="rv"><td></td><td class="l">RoboVerify</td><td>50.5</td><td>85%</td><td>1.09</td><td>2.16</td></tr>
+      <tr class="sep"><td></td><td class="l">Astra</td><td>55.0</td><td>100%</td><td>11.18</td><td>20.32</td></tr>
+      <tr><td class="l">RoboCasa</td><td class="l">Single</td><td>9.4</td><td>0%</td><td>0.25</td><td>2.67</td></tr>
+      <tr class="rv"><td></td><td class="l">RoboVerify</td><td>33.3</td><td>83%</td><td>1.69</td><td>5.07</td></tr>
+      <tr class="sep"><td></td><td class="l">Astra</td><td>38.3</td><td>100%</td><td>13.76</td><td>35.90</td></tr>
+      <tr><td class="l">PolaRiS</td><td class="l">Single</td><td>25.8</td><td>0%</td><td>0.14</td><td>0.54</td></tr>
+      <tr class="rv"><td></td><td class="l">RoboVerify</td><td>56.7</td><td>80%</td><td>0.87</td><td>1.54</td></tr>
+      <tr class="sep"><td></td><td class="l">Astra</td><td>64.2</td><td>100%</td><td>6.45</td><td>10.06</td></tr>
+      <tr class="tot"><td class="l">All 520</td><td class="l">Single / <span class="red">RoboVerify</span> / Astra</td><td>19.8 / <span class="red">46.0</span> / 51.4</td><td class="red">83%</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:36px">On every suite, RoboVerify at least doubles the success of a single sample (2.0× on RoboDojo, 3.5× on RoboCasa, 2.2× on PolaRiS). It is <b class="red">7.4–10.3× cheaper</b> than Astra, although it draws five candidates and makes one verification call per round. Episode by episode, most failures that RoboVerify recovers are also recovered by Astra.</p>
+
+  <h3>Recoveries in simulation</h3>
+  <p>The same replayed π<sub>0.5</sub> failure, taken over by each agent. Videos start at the takeover.</p>
+  <div class="wide" style="margin-top:28px">
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="dojo">RoboDojo</button>
+      <button class="tab" data-tab="casa">RoboCasa</button>
+      <button class="tab" data-tab="pol">PolaRiS</button>
+    </div>
+    <div class="vgrid vhead"><div class="corner"></div><div class="colh ds">Single</div><div class="colh rv">RoboVerify</div><div class="colh as">Astra</div></div>
+    <div id="gallery"></div>
+    <p class="cap" id="galcap"></p>
+  </div>
+  <p class="takeaway">The model, tools, and controller are unchanged: the gain comes from how each decision is made, not from new capabilities.</p>
+</section>
+
+<!-- ================= 04 REAL ROBOT ================= -->
+<section id="real">
+  <div class="kicker"><span>04</span>Real robot</div>
+  <h2>From recovering failures to completing whole tasks</h2>
+  <p class="lead">On a bimanual platform with two 6-DoF I2RT YAM arms, no π<sub>0.5</sub> policy runs first: the agent performs each task from start to finish, zero-shot.</p>
+  <div class="two wide" style="margin-top:44px">
+    <div>
+      <p><b>Build roof</b> tests placement accuracy, <b>Fold cloth</b> two-arm coordination, and <b>Tidy into basket</b> object recognition and grasp judgement.</p>
+      <p>RoboVerify raises the success rate from 20.8% with a single sample to <b class="red">75.0%</b>, close to the frontier agent's 79.2%. It improves every task, most of all cloth folding (12.5% → 87.5%).</p>
+    </div>
+    <div class="rv-in" id="realwrap">
+      <div class="legend"><span><i style="background:var(--ds)"></i>Single</span><span><i style="background:var(--red)"></i><b class="red">RoboVerify</b></span><span><i style="background:var(--as)"></i>Astra</span></div>
+      <div id="realchart"></div>
+      <p class="cap">Success rate (%), 8 trials per task and method.</p>
+    </div>
+  </div>
+  <div class="wide" style="margin-top:64px">
+    <div class="vgrid vhead"><div class="corner"></div><div class="colh ds">Single</div><div class="colh rv">RoboVerify</div><div class="colh as">Astra</div></div>
+    <div class="syncgroup">
+    <div class="vgrid sync">
+    <div class="rowh">Build roof</div>
+    <div class="tile real"><video class="sv" muted playsinline preload="none" poster="static/poster/real_roof_single.jpg" src="static/video/real_roof_single.mp4"></video><span class="badge no">✗ failure</span></div>
+    <div class="tile real"><video class="sv" muted playsinline preload="none" poster="static/poster/real_roof_ours.jpg" src="static/video/real_roof_ours.mp4"></video><span class="badge ok">✓ success</span></div>
+    <div class="tile real"><video class="sv" muted playsinline preload="none" poster="static/poster/real_roof_astra.jpg" src="static/video/real_roof_astra.mp4"></video><span class="badge ok">✓ success</span></div>
+  </div>
+  <div class="vgrid sync">
+    <div class="rowh">Fold cloth</div>
+    <div class="tile real"><video class="sv" muted playsinline preload="none" poster="static/poster/real_cloth_single.jpg" src="static/video/real_cloth_single.mp4"></video><span class="badge no">✗ timeout</span></div>
+    <div class="tile real"><video class="sv" muted playsinline preload="none" poster="static/poster/real_cloth_ours.jpg" src="static/video/real_cloth_ours.mp4"></video><span class="badge ok">✓ success</span></div>
+    <div class="tile real"><video class="sv" muted playsinline preload="none" poster="static/poster/real_cloth_astra.jpg" src="static/video/real_cloth_astra.mp4"></video><span class="badge ok">✓ success</span></div>
+  </div>
+  <div class="vgrid sync">
+    <div class="rowh">Tidy into basket<small>“Put the scissors into the basket.”</small></div>
+    <div class="tile real"><video class="sv" muted playsinline preload="none" poster="static/poster/real_scissors_single.jpg" src="static/video/real_scissors_single.mp4"></video><span class="badge no">✗ failure</span></div>
+    <div class="tile real"><video class="sv" muted playsinline preload="none" poster="static/poster/real_scissors_ours.jpg" src="static/video/real_scissors_ours.mp4"></video><span class="badge ok">✓ success</span></div>
+    <div class="tile real"><video class="sv" muted playsinline preload="none" poster="static/poster/real_scissors_astra.jpg" src="static/video/real_scissors_astra.mp4"></video><span class="badge ok">✓ success</span></div>
+  </div>
+    </div>
+    <p class="cap">Every clip shows the arm’s motion with pauses and slow adjustments cut, time-scaled to the same 8 s, so all runs start and end together; their outcomes are marked at the end. Overhead camera; the Astra basket run is from the front camera.</p>
+  </div>
+</section>
+
+<!-- ================= CONCLUSION ================= -->
+<section id="conclusion">
+  <div class="kicker">Conclusion</div>
+  <h2>On some tasks, cheaper models can take the place of frontier models in robot control</h2>
+  <p>A cheaper model is largely capable of recovering from real policy failures, but it is unreliable from one sample to the next. RoboVerify closes most of its gap to a frontier agent on three simulation suites and on a real robot, at 7.4–10.3× lower cost.</p>
+  <p>Nothing in RoboVerify is specific to cheaper models: it may equally raise the reliability of stronger ones. And as cheaper models improve with each generation, the same harness may let them match the frontier models of their time.</p>
+</section>
+
+<!-- ================= BIBTEX ================= -->
+<section id="bibtex">
+  <div class="kicker">Citation</div>
+  <h2>Citation</h2>
+  <p>Please cite this work as:</p>
+  <pre class="bib"><button class="copy" type="button">Copy</button><code>@article{liu2026roboverify,
+  title   = {RoboVerify: A Self-Verification Harness for Agentic Robotics},
+  author  = {Liu, Yize and Kwok, Jacky and Hong, Yining and Pabon, Luis
+             and Dao, Jadelynn and Cao, Zhi and Gao, Chongkai and Choi, Yejin
+             and Mirhoseini, Azalia and Guibas, Leonidas and Pavone, Marco},
+  journal = {arXiv preprint arXiv:2611.40769},
+  year    = {2026}
+}</code></pre>
+  <p class="ack">We thank the members of the Stanford Autonomous Systems Lab, Stanford Scaling Intelligence Lab, Stanford Geometric Computation Group, and Stanford Vision and Learning Lab for their constructive feedback and informative discussions.</p>
+</section>
+</main>
+</div>
+
+<footer class="ov-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <div class="footer-column"><h4>OpenVerify</h4><ul><li><a href="../">Home</a></li><li><a href="../blog/">Blog</a></li><li><a href="../#APIs">Get started</a></li></ul></div>
+      <div class="footer-column"><h4>Code</h4><ul><li><a href="https://github.com/llm-as-a-verifier/llm-as-a-verifier">LLM-as-a-Verifier</a></li><li><a href="https://github.com/roboverify/roboverify">RoboVerify</a></li></ul></div>
+      <div class="footer-column"><h4>Research</h4><ul><li><a href="https://arxiv.org/abs/2611.40769">RoboVerify paper</a></li><li><a href="https://arxiv.org/abs/2607.05391">LLM-as-a-Verifier paper</a></li></ul></div>
+      <div class="footer-column"><h4>Connect</h4><ul><li><a href="https://discord.gg/vjCyAQb4rh">Discord</a></li><li><a href="https://x.com/jackyk02">X</a></li></ul></div>
+    </div>
+    <div class="footer-copyright"><span>OpenVerify is released under the Apache 2.0 License.</span></div>
+  </div>
+</footer>
+
+<script>
+/* header hides while scrolling down, as on the other OpenVerify posts */
+(function(){let last=0;const h=document.getElementById('header');
+addEventListener('scroll',()=>{const y=scrollY;h.classList.toggle('hidden',y>last&&y>200&&!document.body.classList.contains('menu-open'));last=y},{passive:true});})();
+</script>
+<script src="static/js/main.js?v=ov1"></script>
+</body>
+</html>
